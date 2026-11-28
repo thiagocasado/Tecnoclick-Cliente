@@ -1,7 +1,7 @@
 const nombreCliente = sessionStorage.getItem("nombreCliente");
 const saludoCliente = document.querySelector("#saludo-cliente")
 if (nombreCliente) {
-    saludoCliente.textContent = `Hola, ${nombreCliente}`
+    saludoCliente.textContent = `Hola, ${nombreCliente}!`
 }
 
 const contenedorProductos = document.querySelector("#contenedor-productos");
@@ -20,6 +20,7 @@ function actualizarContador() {
     contador.textContent = totalProductos;
 }
 function mostrarCarrito() {
+    sessionStorage.setItem("carrito", JSON.stringify(carrito));
     contenedorCarrito.innerHTML="";
     carrito.forEach(function(item){
         contenedorCarrito.innerHTML +=`
