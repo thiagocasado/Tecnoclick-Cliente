@@ -9,6 +9,57 @@ const contenedorCarrito = document.querySelector("#contenedor-carrito")
 let  productos = [ ];
 const carrito = [];
 const contador = document.querySelector("#contador")
+const botonComprar = document.querySelector("#boton-comprar");
+const modalConfirmacion = document.querySelector("#modal-confirmacion");
+const botonCancelar = document.querySelector("#boton-cancelar");
+const botonConfirmar = document.querySelector("#boton-confirmar");
+
+/* ========================== MODAL CONFIRMACION ========================== */
+
+botonComprar.addEventListener("click", function(){
+    modalConfirmacion.hidden = false;
+})
+botonCancelar.addEventListener("click", function(){
+    modalConfirmacion.hidden = true;
+})
+
+/* usa "async" para poder comunicarse con el back usando fetch() 
+    requiere usar await*/
+botonConfirmar.addEventListener("click", async function(){
+    const productosPedido = carrito.map(function(item){
+        return {
+            id: item.id,
+            cantidad: item.cantidad
+        }
+    })
+    const pedido = {
+        cliente:nombreCliente,
+        productos:productosPedido
+    }
+    
+    /* fetch manda la peticion al back */
+    const respuesta = await fetch("http://localhost:3000/api/pedidos", {
+        /* indica que envia la info para crear el pedido */
+        method: "POST",
+        /* datos que se enbvian en formato JSON */
+        headers:{
+            "Content-Type": "application/json"
+        },
+        /* transforma el objeto a texto json para que el express pueda recibirlo */
+        body: JSON.stringify(pedido)
+    })
+    const datos = await respuesta.json();
+    if (!respuesta.ok){
+        alert(datos.mensaje);
+        return;
+    }
+    console.log(datos)
+
+    sessionStorage.setItem("pedido", JSON.stringify(datos));
+    /* redireccion al ticket */
+    window.location.href="ticket.html"
+})
+/* ========================== CARRITO ========================== */
 
 function actualizarContador() {
     let totalProductos = 0;
@@ -18,6 +69,12 @@ function actualizarContador() {
     });
 
     contador.textContent = totalProductos;
+
+    if (totalProductos === 0){
+        botonComprar.hidden = true;
+    }else{
+        botonComprar.hidden = false;
+    }
 }
 function mostrarCarrito() {
     sessionStorage.setItem("carrito", JSON.stringify(carrito));
@@ -137,10 +194,10 @@ async function probarConexion(pagina = 1, categoria) {
     activarBotonesAgregar();
     
 }
-probarConexion();
-
 let paginaActual = 1;
 let categoriaActual = "";
+probarConexion();
+
 const botonSiguiente = document.querySelector("#boton-siguiente");
 botonSiguiente.addEventListener("click", function (){
     probarConexion(paginaActual +1, categoriaActual);

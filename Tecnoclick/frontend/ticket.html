@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnoclick | Ticket</title>
+    <link rel="icon" type="image/png" href="img/tecnoclick-mouse.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="pantalla-ticket">
+    
+    <main class="ticket">
+        <img src="img/tecnoclick-logo.png" alt="Tecnoclick" class="logo-ticket">
+        <h1>COMPROBANTE DE COMPRA</h1>
+
+        <hr>
+
+        <p>Pedido N°: <span id="pedido-id"></span></p>
+        <p>Cliente: <span id="cliente"></span></p>
+        <p>Fecha: <span id="fecha"></span></p>
+        
+        <hr>
+
+        <h2>Productos</h2>
+        <div id="productos-ticket"></div>
+
+        <hr>
+        
+        <h2>Total: <span id="total"></span></h2>
+    
+        <p>Gracias por su compra</p>
+    
+        <!-- botones -->
+        <button id="boton-imprimir">Imprimir ticket</button>
+        <button id="boton-volver">Volver al inicio</button>
+    </main>
+
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    <script src="ticket.js"></script>
+</body>
+</html>

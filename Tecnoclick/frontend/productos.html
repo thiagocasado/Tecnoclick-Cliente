@@ -35,8 +35,21 @@
         <section>
             <h2>Tu carrito</h2>
             <div id="contenedor-carrito"></div>
+            <button id="boton-comprar" hidden>Comprar</button> 
+            <!-- "disabled" para que no se pueda comprar un carrito vacio-->
         </section>
+
+        <div id="modal-confirmacion" class="modal" hidden>
+            <div class="contenido-modal">
+                <h2>¿Conrirmar compra?</h2>
+                <p>Estas seguro de que queres realizar este pedido?</p>
+                <button id="boton-confirmar">Confirmar</button>
+                <button id="boton-cancelar">Cancelrar</button>
+            </div>
+        </div>
+            
     </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="productos.js"></script>
 </body>
 </html>

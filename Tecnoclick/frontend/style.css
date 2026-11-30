@@ -4,25 +4,33 @@ body{
     color: black;
     margin: 0;
 }
-main{
+/* login */
+
+.pantalla-login{
     max-width: 420px;
-    margin: 60px auto;
-    padding: 22px;
+    margin: 80px auto;
+    padding:30px;
     background-color: white;
-    border-radius: 12px;
+    border-radius:12px;
     text-align: center;
 }
-form{
+.pantalla-login form{
     display: flex;
     flex-direction: column;
     gap: 12px;
-
+    
 }
-input{
+.pantalla-login input{
     padding: 10px;
     border: 1px solid #cccccc;
     font-size: 16px;
 }
+.logo-login{
+    width:400px;
+    height: auto;
+    margin-bottom:5px;
+}
+/* general */
 button{
     margin-top: 8px;
     padding: 12px;
@@ -34,8 +42,10 @@ button{
     cursor: pointer;
 }
 button:hover{
-    background-color: #164adb;
+    background-color: #475569;
 }
+
+/* productos */
 #boton-anterior:disabled{
     background-color: gray;
 }
@@ -57,6 +67,11 @@ button:hover{
 }
 .catalogo{
     max-width:760px;
+    margin: 60px auto;
+    padding: 22px;
+    text-align:center;
+    background-color: white;
+    border-radius: 15px;
 }
 .tipo-producto h2 {
     line-height: 1.2;
@@ -73,7 +88,7 @@ button:hover{
     justify-content: space-between;
     background-color: #1e293b;
     color: white;
-    padding:15px 30px;
+    padding:10px 100px;
 }
 .encabezado nav a{
     display: inline-block;
@@ -84,6 +99,10 @@ button:hover{
     border-radius: 6px;
     font-weight: bold;
 }
+.encabezado nav a:hover{
+    background-color: #475569;
+}
+
 .logo{
     width:300px;
     height:auto;
@@ -93,4 +112,49 @@ button:hover{
     display: flex;
     align-items: center;
     gap:20px;
+}
+
+/* ticket */
+.pantalla-ticket{
+    background-color: #eeeeee;
+    margin:0;
+    padding:30px;
+}
+
+/* contenedor principal */
+
+.ticket{
+    background-color:white;
+    max-width:400px;
+    margin:auto;
+    padding:25px;
+    border:1px solid;
+    border-radius: 5px;
+    color:black;
+}
+
+.ticket h1{
+    text-align: center;
+    font-size:25px;
+    margin-bottom:25px;
+}
+
+.ticket button{
+    padding:10px 10px;
+    margin:15px 5px 0;
+    border: none;
+    border-radius: 5px;
+    background-color: #1e293b;
+    color:white;
+}
+.ticket button:hover{
+    background-color: #475569;
+}
+
+.logo-ticket{
+    display:block;
+    width:200px;
+    height: auto;
+    margin: 0 auto 15px;
+    object-fit:contain;
 }
